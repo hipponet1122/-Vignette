@@ -1,8 +1,8 @@
 #!/bin/bash
 # 暮光 Vignette 一鍵啟動：本機開伺服器＋瀏覽器直接打開
 DIR="$(cd "$(dirname "$0")" && pwd)"
-PORT=8790
-if curl -s -o /dev/null -m 1 "http://127.0.0.1:$PORT/"; then
+PORT=8791
+if curl -s -m 1 "http://127.0.0.1:$PORT/" | grep -q "Vignette"; then
   echo "伺服器已在運行"
 else
   cd "$DIR" && nohup python3 -m http.server $PORT --bind 0.0.0.0 > "$DIR/.server.log" 2>&1 &
